@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- 프레임워크 없는 콘솔 테스트. 코어 소스를 그대로 링크해서 쓴다. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Clipa</RootNamespace>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Clipa\Core\*.cs" LinkBase="Core" />
+    <Compile Include="..\Clipa\App\Native.cs;..\Clipa\App\Clip.cs" LinkBase="App" />
+  </ItemGroup>
+</Project>

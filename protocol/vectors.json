@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "handshakes": [
+    {
+      "mode": 1,
+      "c_id": "45e6127a37bee829efc0260d1478eed9",
+      "c_name": "WIN-DESKTOP",
+      "c_priv": "ef4dcabc0ecbcdea004d1d35adcf55a81c88e831771c08c77e6b6cc6239ae02f",
+      "c_pub": "0493396db9471557d8bd4d274186418a1492abb693af00fe4d837a08a57b29583cc3d759accd4714de5057b2728b7f90b48819b5bad5aa0625e1c27c0a6fa3351f",
+      "c_nonce": "616e26dea76abe80a072b88b8f9b64d2",
+      "s_id": "d405139b65cb2fdab8a8b4d5478db7a1",
+      "s_name": "MacBook Pro",
+      "s_priv": "e40c27c8ffea7bcafdd8826e4cbe5a3c9859b344c87326ff8a9996a4f5ac1ec3",
+      "s_pub": "04076cf50f10e235ccb4975baa2c3e5b15189351dc402e1fbf257695ec7d3eabaf86e80f42bad91b70c45089e055332815a714b4e0fe43e97ceea0270004d2c90f",
+      "s_nonce": "069f370f77c72986c8d907808dac2377",
+      "k_pair_in": "",
+      "commit": "647e026200adbd65f4ad8816e27e6d6af0b15ffd4e1a465cc2dfcf2eb61ab357",
+      "hello": "01010145e6127a37bee829efc0260d1478eed9647e026200adbd65f4ad8816e27e6d6af0b15ffd4e1a465cc2dfcf2eb61ab3570b57494e2d4445534b544f50",
+      "reply": "0201d405139b65cb2fdab8a8b4d5478db7a104076cf50f10e235ccb4975baa2c3e5b15189351dc402e1fbf257695ec7d3eabaf86e80f42bad91b70c45089e055332815a714b4e0fe43e97ceea0270004d2c90f069f370f77c72986c8d907808dac23770b4d6163426f6f6b2050726f",
+      "reveal": "030493396db9471557d8bd4d274186418a1492abb693af00fe4d837a08a57b29583cc3d759accd4714de5057b2728b7f90b48819b5bad5aa0625e1c27c0a6fa3351f616e26dea76abe80a072b88b8f9b64d2",
+      "th": "bdbcbd8197bbe6668807de0a3be9df6e6df8ef10fbd01c6cbbd9c5c9c5ecf19a",
+      "z": "7ab6d0c8c470ae616e7e2c8fd8d008029fb5ead72a9db67eb52f2094ab251f34",
+      "code": "905852",
+      "k_pair": "019695ee1891e4c7521885515ebdc319b21fbff1ec15485c7fba08116793d855",
+      "k_c2s": "9e45bae88948b195a86ce3ea5fcd2f211b2bb377d73e71bd1d6cd1373bbd35c7",
+      "k_s2c": "0f0fdbc11bafe8daaf9cabe1fcc1b8209abc265e3356cbedf527b07178840565"
+    },
+    {
+      "mode": 0,
+      "c_id": "3d15f2810bd7bd4bb0583087ce1dd357",
+      "c_name": "거실 PC",
+      "c_priv": "26d92c31e8a036b61d71d41fa151dde86f9177d7f08d4a7923e6a18c60077b49",
+      "c_pub": "0435da93dbf354d3e0df1ba0a5466c579b2845f8242b1545586334f1b15cce80684253d6a3decff9f90322c6c7097d08741506fea3d20a7c13b2faf4393e201d98",
+      "c_nonce": "01cbc8ac61bf7add7dd193d633db45cd",
+      "s_id": "efda2033ea0acce0687831e7b42b9df9",
+      "s_name": "맥북 프로 \uD83D\uDCBB",
+      "s_priv": "0d1fa7d4571c9ad64f2662358f803b454ca31a115a513ef15834bc38cb19e078",
+      "s_pub": "0473aae2a54810b891df95edc5acd70759e4d34ac75746aff948c4f36a4a3e732702dac89d935ce6386247e2c879f930d70f446a4dd7b0937ec4126c3b525ca98a",
+      "s_nonce": "1ef5a45440a6202eed1b774f62032c38",
+      "k_pair_in": "c8dcb2f33dfe32a32762ddda4ce958ee15f6e608713250cef0621f4c46820d9b",
+      "commit": "8a3ca897035d08c2dd7ca2d4053c5869db6f766c9a5b2cde7304e8a503e56828",
+      "hello": "0101003d15f2810bd7bd4bb0583087ce1dd3578a3ca897035d08c2dd7ca2d4053c5869db6f766c9a5b2cde7304e8a503e5682809eab1b0ec8ba4205043",
+      "reply": "0201efda2033ea0acce0687831e7b42b9df90473aae2a54810b891df95edc5acd70759e4d34ac75746aff948c4f36a4a3e732702dac89d935ce6386247e2c879f930d70f446a4dd7b0937ec4126c3b525ca98a1ef5a45440a6202eed1b774f62032c3812eba7a5ebb68120ed9484eba19c20f09f92bb",
+      "reveal": "030435da93dbf354d3e0df1ba0a5466c579b2845f8242b1545586334f1b15cce80684253d6a3decff9f90322c6c7097d08741506fea3d20a7c13b2faf4393e201d9801cbc8ac61bf7add7dd193d633db45cd",
+      "th": "7a6cc4bbf3d62903d1236522df747d8ac2cfe690cf8d02657cecbb7794394a55",
+      "z": "1925cfea8f84451791e0d651113fccecc6b78f9976a52109bf65ca0d84a1f41c",
+      "code": "",
+      "k_pair": "c8dcb2f33dfe32a32762ddda4ce958ee15f6e608713250cef0621f4c46820d9b",
+      "k_c2s": "2273b4152ef57fc6f94390f0c38fe71166cdb25b4017009c6b9c681780c0fb79",
+      "k_s2c": "5c04bd6374db23cc59d53582771e230b01de5abb8d9e0c238a128dda789a4142"
+    },
+    {
+      "mode": 1,
+      "c_id": "9b871a53e3f8d16af4a7a6d8fc8e4140",
+      "c_name": "",
+      "c_priv": "688f4e939c21beb1d54006480702d8b08a4111229663ff3fe424e426694284c8",
+      "c_pub": "04a21515798e9e87515ee7371609fe771153cce2b22f0e344aec9c1adbdb6f93285e14ad7d3f99e7b3d0c9ad17cd810312f9185ae8aa10b2732bf22c4557c43c2d",
+      "c_nonce": "98301d87372d8b5072e09e898042ee0f",
+      "s_id": "ae8f98cc8d62ec0ab27c06349cc7cff5",
+      "s_name": "이름이-아주-긴-기기-이름이-아주-긴-기기-이름이-아주-긴-기기-이름이-아주-긴-기기",
+      "s_priv": "2aaf9aec15aa919e02696f749fe5a018aa32aa751d3c7c9fb16b8d4f0ed2a255",
+      "s_pub": "04902e86fa39434f80026ef523aed4273496abbb99fd2091af9f1835fef4f2b0c3c56a3e00d2f0c7f87d956d902fac553f4a0f7d455f90582cf36aabab0494f4ea",
+      "s_nonce": "ad6d948d5a3975f77f450ffceb14597b",
+      "k_pair_in": "",
+      "commit": "9b82ae104164601d6aafe9f10628cb8af905b4c391f1542f813cb5b4cc314041",
+      "hello": "0101019b871a53e3f8d16af4a7a6d8fc8e41409b82ae104164601d6aafe9f10628cb8af905b4c391f1542f813cb5b4cc31404100",
+      "reply": "0201ae8f98cc8d62ec0ab27c06349cc7cff504902e86fa39434f80026ef523aed4273496abbb99fd2091af9f1835fef4f2b0c3c56a3e00d2f0c7f87d956d902fac553f4a0f7d455f90582cf36aabab0494f4eaad6d948d5a3975f77f450ffceb14597b3eec9db4eba684ec9db42dec9584eca3bc2deab8b42deab8b0eab8b02dec9db4eba684ec9db42dec9584eca3bc2deab8b42deab8b0eab8b02dec9db4eba684",
+      "reveal": "0304a21515798e9e87515ee7371609fe771153cce2b22f0e344aec9c1adbdb6f93285e14ad7d3f99e7b3d0c9ad17cd810312f9185ae8aa10b2732bf22c4557c43c2d98301d87372d8b5072e09e898042ee0f",
+      "th": "aa73443ec85053410aa17fc0dba75af4d528065bd090d2b6208708194a43c4fb",
+      "z": "3c6927a584634b76318e9adf1aefe2d96b95ba90dd5b0255d3583f7707f0ef3d",
+      "code": "917251",
+      "k_pair": "6c41c31ee7a553e24918336afa4e2c41dab06f98fc2b92b7d545b74e25cd65dc",
+      "k_c2s": "22b60209538692cf418b68bcde0c079342685947a6a67bc7fef0785a5515277f",
+      "k_s2c": "5332a40a042fbf5bc2a941506c0bf7f3c3b0e65204a552f3d577ca18e2b2bf42"
+    }
+  ],
+  "frames": [
+    {
+      "key": "364d9d0d10d5d13486caa34eed2bfd7d3228dcad5981c71224994f7b664f7815",
+      "counter": 0,
+      "type": 18,
+      "payload": "",
+      "frame": "00000011400776b0f283cf5b471fa5b6b16be7efec"
+    },
+    {
+      "key": "291e18b44524b6fc6df820681583eb1ea17ec4025d55aae824d8a8d52e02aa27",
+      "counter": 1,
+      "type": 17,
+      "payload": "68656c6c6f",
+      "frame": "000000161172d0113fa178bf469d06b6ff1f51a60b86d241e3dc"
+    },
+    {
+      "key": "b2dbfb7eea6414153990caeb22bab9c5ae4314356099f9966b27694baf9adcd0",
+      "counter": 2,
+      "type": 17,
+      "payload": "ed959ceab88020ed858dec8aa4ed8ab8ec998020ec9db4ebaaa8eca78020f09f98800d0aeb919020ebb288eca7b820eca48409746162",
+      "frame": "00000047611842464f0685b59678e345f1a7276064a5c3c9fee039d90414cb8b1906c723f169b7d655b230854e753569a941b664db600ceeb83bbb62462643ea24830929277cd5df381945"
+    },
+    {
+      "key": "eaec1373b737e75f1e9db2aa4f94d37eeb5a09cbd55eea1389c6b5985edefe4c",
+      "counter": 4294967296,
+      "type": 17,
+      "payload": "68747470733a2f2f6578616d706c652e636f6d2f3f713d636c69706126783d31",
+      "frame": "00000031aa8c97ab1a2eab9572952b656119493291e8e457451cd938553948eef9d5206bc135da29e5d1f2979002cbba411d567071"
+    },
+    {
+      "key": "6e9ef7cc808d7d3d32afd9c7d57be676297714451b5c69f3cfb112b8e02d87d2",
+      "counter": 7,
+      "type": 16,
+      "payload": "",
+      "frame": "0000001182740cc986c09ffd60771e6a2ed574acf4"
+    }
+  ],
+  "beacons": [
+    {
+      "id": "9a2e361be304a71511d99a586b79bdf0",
+      "port": 41414,
+      "flags": 0,
+      "name": "WIN-DESKTOP",
+      "bytes": "434c495041319a2e361be304a71511d99a586b79bdf0a1c6000b57494e2d4445534b544f50"
+    },
+    {
+      "id": "ceddacfc2d2f1da2a067b84bd2cc70d6",
+      "port": 50123,
+      "flags": 1,
+      "name": "맥북 프로",
+      "bytes": "434c49504131ceddacfc2d2f1da2a067b84bd2cc70d6c3cb010deba7a5ebb68120ed9484eba19c"
+    },
+    {
+      "id": "cfe208c6a7bd5382e3418b3f3aa3ea63",
+      "port": 41414,
+      "flags": 3,
+      "name": "",
+      "bytes": "434c49504131cfe208c6a7bd5382e3418b3f3aa3ea63a1c60300"
+    }
+  ]
+}

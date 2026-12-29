@@ -1,0 +1,105 @@
+name: Build and release
+
+# Pull requests and manual runs: test and build both platforms (nothing is published).
+# Tags like v0.1.0: test and build both platforms and publish a GitHub Release with the zips.
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Check that the tag matches the project version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content windows/Clipa/Clipa.csproj)).Project.PropertyGroup.Version
+          $tag = "${{ github.ref_name }}".TrimStart("v")
+          if ($version -ne $tag) {
+            Write-Error "Tag v$tag does not match <Version>$version</Version> in windows/Clipa/Clipa.csproj"
+            exit 1
+          }
+
+      # The vectors are what keeps the Windows and macOS implementations byte-compatible.
+      - name: Check the protocol test vectors against the spec
+        run: |
+          pip install cryptography
+          python protocol/verify_vectors.py
+
+      - name: Test
+        run: dotnet run --project windows/Clipa.Tests -c Release -- protocol/vectors.json
+
+      - name: Publish
+        run: dotnet publish windows/Clipa/Clipa.csproj -c Release
+
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path windows/Clipa/bin/Release/net9.0-windows/win-x64/publish/Clipa.exe -DestinationPath Clipa_Windows.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: Clipa_Windows.zip
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test
+        run: ./macos/test.sh
+
+      - name: Build
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            export VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          ./macos/build.sh
+
+      - name: Package
+        run: ditto -c -k --keepParent macos/build/Clipa.app Clipa_macOS.zip
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: Clipa_macOS.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mv dist/Clipa_Windows.zip "Clipa_${TAG}_Windows.zip"
+          mv dist/Clipa_macOS.zip "Clipa_${TAG}_macOS.zip"
+          # Keep a release (and its notes) that was already written for this tag.
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Clipa $TAG" --generate-notes
+          fi
+          gh release upload "$TAG" "Clipa_${TAG}_Windows.zip" "Clipa_${TAG}_macOS.zip" --clobber
