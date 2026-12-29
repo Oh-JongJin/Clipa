@@ -3,7 +3,13 @@ namespace Clipa;
 
 static class L
 {
-    static readonly bool Ko = (Native.GetUserDefaultUILanguage() & 0x3FF) == 0x12;
+    // CLIPA_LANG=en|ko 로 바꿔 실행할 수 있다 (스크린샷·테스트용).
+    static readonly bool Ko = Environment.GetEnvironmentVariable("CLIPA_LANG") switch
+    {
+        "ko" => true,
+        "en" => false,
+        _ => (Native.GetUserDefaultUILanguage() & 0x3FF) == 0x12,
+    };
 
     public static string Connected(string peer) => Ko ? $"{peer} 연결됨" : $"Connected to {peer}";
     public static string Searching(string peer) => Ko ? $"{peer} 찾는 중…" : $"Looking for {peer}…";

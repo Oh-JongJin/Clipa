@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="macos/Resources/AppIcon.png" alt="" width="96" />
+  <img src="docs/assets/icon-240.png" alt="" width="96" />
 </p>
 
 <h1 align="center">Clipa</h1>
@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://oh-jongjin.github.io/Clipa/en/"><b>Website</b></a> ·
   <a href="https://github.com/Oh-JongJin/Clipa/releases/latest"><b>Download</b></a> ·
   <a href="#install">Install</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -23,6 +24,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Oh-JongJin/Clipa" alt="MIT license" /></a>
 </p>
 
+<p align="center">
+  <a href="https://oh-jongjin.github.io/Clipa/en/"><img src="docs/howtouse.gif" alt="A Windows PC and a Mac side by side. A line of text is copied on Windows, a notification appears on the Mac, and the text is pasted there. Then the same from the Mac to Windows. Then the Clipa menu is opened on Windows, a number key picks an earlier text from its list, and that text is pasted on the Mac." width="860" /></a><br />
+  <sub>An illustration, not a recording. You can try it yourself on the <a href="https://oh-jongjin.github.io/Clipa/en/">website</a>.</sub>
+</p>
+
 ## Features
 
 - **Copy here, paste there**: text you copy on one computer is on the other one's clipboard right away. It works in both directions.
@@ -34,6 +40,13 @@
 - **Small**: a 2 MB `.exe` with no runtime to install on Windows, and an app under 1 MB on macOS. No window, only an icon in the tray or the menu bar.
 - **Text only**: plain text and web addresses, up to 1 MiB. Images, files and formatting are left out on purpose.
 - **Nothing kept**: the history lives in memory and is gone when you quit. Clipa writes no clipboard content to disk and collects no data.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="The Clipa menu on Windows: the connected Mac at the top, the five most recent texts with a number beside each, and the settings below. Next to it, the notification that appears when text arrives from the Mac." width="760" /><br />
+  <sub>The Windows app, with sample text: the menu behind the tray icon, and the notification when text arrives.</sub>
+</p>
 
 ## Install
 

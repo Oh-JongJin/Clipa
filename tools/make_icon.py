@@ -5,6 +5,7 @@
 만드는 파일:
     windows/Clipa/clipa.ico        exe 아이콘 (16~256px)
     macos/Resources/AppIcon.png    .app 아이콘 원본 (1024px, build.sh 가 .icns 로 변환)
+    docs/favicon.ico, docs/assets/icon-{64,180,240,512}.png    웹사이트와 README
 
 트레이/메뉴 막대 아이콘은 파일이 아니라 각 앱이 실행 중에 같은 도형을 직접 그린다
 (windows/Clipa/App/Tray.cs, macos/Sources/StatusIcon.swift).
@@ -135,4 +136,9 @@ if __name__ == "__main__":
     (ROOT / "windows/Clipa/clipa.ico").write_bytes(ico([16, 20, 24, 32, 48, 64, 256]))
     (ROOT / "macos/Resources").mkdir(parents=True, exist_ok=True)
     (ROOT / "macos/Resources/AppIcon.png").write_bytes(png(1024, render_app(1024, ss=2)))
-    print("wrote windows/Clipa/clipa.ico, macos/Resources/AppIcon.png")
+    # 웹사이트(docs/)와 README 에서 쓰는 것
+    (ROOT / "docs/assets").mkdir(parents=True, exist_ok=True)
+    (ROOT / "docs/favicon.ico").write_bytes(ico([16, 32, 48, 64]))
+    for size in (64, 180, 240, 512):
+        (ROOT / ("docs/assets/icon-%d.png" % size)).write_bytes(png(size, render_app(size, ss=3)))
+    print("wrote windows/Clipa/clipa.ico, macos/Resources/AppIcon.png, docs/favicon.ico, docs/assets/icon-*.png")

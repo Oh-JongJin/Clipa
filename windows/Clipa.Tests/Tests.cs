@@ -3,6 +3,7 @@
 //   dotnet run --project windows/Clipa.Tests -- protocol/vectors.json         벡터 검증 + 루프백 테스트
 //   dotnet run --project windows/Clipa.Tests -- e2e <Clipa.exe> [menu.png] [toast.png]   실제 exe 통합 테스트 (E2E.cs)
 //   dotnet run --project windows/Clipa.Tests -- interop <맥 IP>              macOS 구현과 실제 네트워크로 통신 (Interop.cs)
+//   dotnet run --project windows/Clipa.Tests -- shots <Clipa.exe> <폴더> <en|ko>   스크린샷용 메뉴·알림 촬영 (tools/site/README.md)
 //   dotnet run --project windows/Clipa.Tests -- mace2e <맥 IP> <앱 경로> ssh user@맥   맥의 실제 앱 통합 테스트 (MacE2E.cs)
 using System.Net;
 using System.Security.Cryptography;
@@ -25,6 +26,7 @@ static class Tests
         if (args.Length == 2 && args[0] == "gen") { Generate(args[1]); return 0; }
         if (args.Length >= 2 && args[0] == "e2e") return await E2E.Run(args[1], args.Length > 2 ? args[2] : null, args.Length > 3 ? args[3] : null);
         if (args.Length == 2 && args[0] == "interop") return await Interop.Run(args[1]);
+        if (args.Length == 4 && args[0] == "shots") return await E2E.Shots(args[1], args[2], args[3]);
         if (args.Length >= 4 && args[0] == "mace2e") return await MacE2E.Run(args[1], args[2], args[3..]);
         if (args.Length != 1) { Console.WriteLine("usage: [gen] <vectors.json>"); return 2; }
 

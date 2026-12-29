@@ -235,6 +235,97 @@ static partial class E2E
         return 0;
     }
 
+    /// <summary>
+    /// 웹사이트·README 스크린샷의 재료를 찍는다: 예시 텍스트를 넣은 실제 앱의 메뉴(menu.png)와 알림(toast.png).
+    /// 찍은 것을 한 장으로 꾸미는 일은 tools/site/compose_shots.py 가 한다.
+    /// </summary>
+    public static async Task<int> Shots(string exe, string outDir, string lang)
+    {
+        exe = Path.GetFullPath(exe);
+        outDir = Path.GetFullPath(outDir);
+        Directory.CreateDirectory(outDir);
+        SetProcessDpiAwarenessContext(-4);
+        bool ko = lang == "ko";
+        // 오래된 것부터. 모두 상대 기기가 보낸 것으로 넣는다: 그래야 이 PC에서 누가 실제로 복사한 것이
+        // 끼어들었는지 알 수 있다 (앱은 로컬 복사를 상대에게 보내므로, 가짜 상대가 무언가 받으면 끼어든 것이다).
+        string[] items = ko
+            ? ["주문번호 A-20391", "서울시 종로구 세종대로 175", "https://example.com/q3-report", "충전기 챙기기", "회의는 목요일 오후 3시로 변경"]
+            : ["Order no. A-20391", "221B Baker Street, London", "https://example.com/q3-report", "Bring the charger", "Meeting moved to Thursday 3 pm"];
+
+        string appDir = Path.Combine(Path.GetTempPath(), "clipa-shots-app-" + Guid.NewGuid().ToString("N"));
+        string fakeDir = Path.Combine(Path.GetTempPath(), "clipa-shots-fake-" + Guid.NewGuid().ToString("N"));
+        var ready = new ManualResetEventSlim();
+        new Thread(() => Pump(ready)) { IsBackground = true }.Start();
+        ready.Wait();
+        string? saved = Paste();
+        Process? app = null;
+        try
+        {
+            var appStore = new Store(appDir);
+            var fakeStore = new Store(fakeDir);
+            byte[] key = RandomNumberGenerator.GetBytes(32);
+            fakeStore.SavePairing(appStore.Id, "App", key, "127.0.0.1:" + Proto.Port);
+            var fake = new Fake(fakeStore);
+            appStore.SavePairing(fakeStore.Id, "MacBook Pro", key, "127.0.0.1:" + fake.Node.TcpPort);
+
+            var psi = new ProcessStartInfo(exe) { UseShellExecute = false };
+            psi.Environment["CLIPA_DIR"] = appDir;
+            psi.Environment["CLIPA_LANG"] = lang;
+            app = Process.Start(psi)!;
+            if (!await Until(() => fake.Node.Connected, 8000)) { Console.WriteLine("app did not connect (is another Clipa running?)"); return 1; }
+            await Task.Delay(300);
+
+            foreach (string text in items)
+            {
+                fake.Node.SendClip(text);
+                await Until(() => Paste() == text, 3000);
+                await Task.Delay(250);
+            }
+            nint toast = 0;
+            await Until(() => (toast = FindToast()) != 0, 5000);
+            if (toast != 0)
+            {
+                await Task.Delay(700);
+                Capture(toast, Path.Combine(outDir, "toast.png"));
+                await Until(() => FindToast() == 0, 9000);       // 알림이 사라진 뒤에 메뉴를 연다 (겹치지 않게)
+                await Task.Delay(400);
+            }
+            Console.WriteLine("toast " + (toast != 0 ? "captured" : "NOT FOUND (Do Not Disturb?)"));
+
+            nint appWnd = FindWindowW("ClipaWindow", null);
+            PostMessageW(appWnd, WM_APP + 1, 0, (nint)WM_LBUTTONUP);
+            nint menu = 0;
+            await Until(() => (menu = FindWindowW("#32768", null)) != 0 && IsWindowVisible(menu) != 0, 3000);
+            if (menu != 0)
+            {
+                await Task.Delay(400);
+                Capture(menu, Path.Combine(outDir, "menu.png"));
+                PostMessageW(appWnd, 0x001F /* WM_CANCELMODE */, 0, 0);
+                await Task.Delay(200);
+            }
+            Console.WriteLine("menu " + (menu != 0 ? "captured" : "NOT FOUND"));
+
+            await Task.Delay(400);
+            bool intruded = fake.Count != 0;        // 촬영 중 이 PC에서 실제 복사가 있었다 → 히스토리에 섞였을 수 있다
+            PostMessageW(appWnd, WM_CLOSE, 0, 0);
+            app.WaitForExit(3000);
+            fake.Dispose();
+            if (intruded)
+            {
+                foreach (string name in new[] { "menu.png", "toast.png" }) File.Delete(Path.Combine(outDir, name));
+                Console.WriteLine("DISCARDED: something was copied on this PC during the capture. Run it again.");
+                return 2;
+            }
+            return toast != 0 && menu != 0 ? 0 : 1;
+        }
+        finally
+        {
+            try { if (app is { HasExited: false }) app.Kill(); } catch { }
+            if (saved != null) Copy(saved);
+            try { Directory.Delete(appDir, true); Directory.Delete(fakeDir, true); } catch { }
+        }
+    }
+
     /// <summary>메뉴 창 영역만 PNG로 저장한다 (화면의 다른 부분은 찍지 않는다).</summary>
     static unsafe void Capture(nint hwnd, string path)
     {

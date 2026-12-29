@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="macos/Resources/AppIcon.png" alt="" width="96" />
+  <img src="docs/assets/icon-240.png" alt="" width="96" />
 </p>
 
 <h1 align="center">Clipa</h1>
@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://oh-jongjin.github.io/Clipa/"><b>웹사이트</b></a> ·
   <a href="https://github.com/Oh-JongJin/Clipa/releases/latest"><b>다운로드</b></a> ·
   <a href="#설치">설치</a> ·
   <a href="#동작-방식">동작 방식</a> ·
@@ -23,6 +24,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Oh-JongJin/Clipa" alt="MIT 라이선스" /></a>
 </p>
 
+<p align="center">
+  <a href="https://oh-jongjin.github.io/Clipa/"><img src="docs/howtouse_kor.gif" alt="Windows PC와 Mac이 나란히 있습니다. Windows에서 텍스트 한 줄을 복사하면 Mac에 알림이 뜨고, 그 텍스트를 Mac에 붙여넣습니다. 이어서 Mac에서 Windows로 똑같이 합니다. 그다음 Windows에서 Clipa 메뉴를 열어 숫자 키로 이전 텍스트를 고르고, 그 텍스트를 Mac에 붙여넣습니다." width="860" /></a><br />
+  <sub>그림으로 보여 주는 예시입니다. <a href="https://oh-jongjin.github.io/Clipa/">웹사이트</a>에서는 직접 눌러 볼 수 있습니다.</sub>
+</p>
+
 ## 기능
 
 - **여기서 복사, 저기서 붙여넣기**: 한 컴퓨터에서 복사한 텍스트가 바로 다른 컴퓨터의 클립보드에 들어갑니다. 양방향으로 동작합니다.
@@ -34,6 +40,13 @@
 - **작음**: Windows는 런타임 설치가 필요 없는 2MB `.exe`, macOS는 1MB 미만의 앱입니다. 창이 없고 트레이·메뉴 막대 아이콘만 있습니다.
 - **텍스트만**: 일반 텍스트와 웹 주소, 최대 1MiB. 이미지·파일·서식은 일부러 뺐습니다.
 - **남기지 않음**: 히스토리는 메모리에만 있고 종료하면 사라집니다. 클립보드 내용을 디스크에 쓰지 않고, 데이터를 수집하지 않습니다.
+
+## 스크린샷
+
+<p align="center">
+  <img src="docs/screenshot_kor.png" alt="Windows의 Clipa 메뉴: 맨 위에 연결된 Mac, 그 아래 숫자가 붙은 최근 텍스트 5개, 그리고 설정 항목. 옆에는 Mac에서 텍스트가 왔을 때 뜨는 알림이 있습니다." width="760" /><br />
+  <sub>Windows 앱의 실제 모습입니다. 텍스트는 예시입니다. 트레이 아이콘을 누르면 나오는 메뉴와, 텍스트를 받았을 때의 알림.</sub>
+</p>
 
 ## 설치
 
@@ -113,7 +126,10 @@ windows/Clipa/       Windows 앱 (C#, Native AOT)
 windows/Clipa.Tests/ Windows 테스트
 macos/Sources/       macOS 앱 (Swift, AppKit)
 macos/Tests/         macOS 테스트
-tools/make_icon.py   앱 아이콘 생성
+docs/                웹사이트 (GitHub Pages), README의 GIF와 스크린샷
+tools/make_icon.py   앱·웹사이트 아이콘 생성
+tools/readme-gif/    README의 GIF 제작 (웹사이트의 데모를 프레임 단위로 촬영)
+tools/site/          스크린샷 합성, 공유용 이미지
 ```
 
 `windows/Clipa/Core/Node.cs`와 `macos/Sources/Node.swift`는 같은 규칙을 두 언어로 쓴 것입니다. 한쪽을 고치면 다른 쪽도 고칩니다.
