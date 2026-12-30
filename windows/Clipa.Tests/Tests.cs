@@ -301,7 +301,7 @@ static class Tests
             b.Node.SendClip("reply");
             Check(await Until(() => a.LastClip == "reply"), "clip B → A");
 
-            string big = new('가', Proto.MaxText / 3);   // UTF-8로 정확히 1 MiB 근처
+            string big = new('가', Proto.MaxText / 3);   // UTF-8로 정확히 1 MB 근처
             a.Node.SendClip(big);
             Check(await Until(() => b.LastClip == big, 5000), $"clip of {Encoding.UTF8.GetByteCount(big)} bytes");
 

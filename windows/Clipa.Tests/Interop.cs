@@ -72,7 +72,7 @@ static class Interop
 
             await Echo(node, "hello from windows", "plain text");
             await Echo(node, "한글 텍스트와 이모지 😀\r\n둘째 줄\t탭", "Korean, emoji, CRLF, tab");
-            await Echo(node, new string('가', (Proto.MaxText - 8) / 3), "about 1 MiB");
+            await Echo(node, new string('가', (Proto.MaxText - 8) / 3), "about 1 MB");
             for (int i = 0; i < 5; i++) await Echo(node, "ping " + i, "small text #" + i);
 
             // 재시작 후 저장된 키로 재연결 (페어링 없이)

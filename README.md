@@ -38,7 +38,7 @@
 - **Last five in the menu**: click the icon to see the five most recent texts. Click one, or press `1` to `5`, to put it back on both clipboards.
 - **A quiet notification**: when text arrives you get a silent notification with a one-line preview. You can turn it off in the menu.
 - **Small**: a 2 MB `.exe` with no runtime to install on Windows, and an app under 1 MB on macOS. No window, only an icon in the tray or the menu bar.
-- **Text only**: plain text and web addresses, up to 1 MiB. Images, files and formatting are left out on purpose.
+- **Text only**: plain text and web addresses, up to 1 MB. Images, files and formatting are left out on purpose.
 - **Nothing kept**: the history lives in memory and is gone when you quit. Clipa writes no clipboard content to disk and collects no data.
 
 ## Screenshots

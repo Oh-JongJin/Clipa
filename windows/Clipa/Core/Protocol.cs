@@ -38,7 +38,7 @@ static class Proto
 {
     public const int Port = 41414;
     public const byte Version = 1;
-    public const int MaxText = 1 << 20;          // UTF-8 1 MiB
+    public const int MaxText = 1 << 20;          // UTF-8 1 MB
     public const int MaxFrame = MaxText + 64;
 
     public const byte THello = 0x01, TReply = 0x02, TReveal = 0x03;

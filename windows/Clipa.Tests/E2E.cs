@@ -156,12 +156,12 @@ static partial class E2E
             await Task.Delay(500);
             Check(fake.Count == n, "clipboard marked as sensitive is not sent");
 
-            // 1 MiB 초과
+            // 1 MB 초과
             Copy(new string('x', Proto.MaxText + 1));
             await Task.Delay(500);
-            Check(fake.Count == n, "text over 1 MiB is not sent");
+            Check(fake.Count == n, "text over 1 MB is not sent");
             Copy(new string('y', Proto.MaxText));
-            Check(await Until(() => fake.Count == n + 1 && fake.Last!.Length == Proto.MaxText, 5000), "text of exactly 1 MiB is sent");
+            Check(await Until(() => fake.Count == n + 1 && fake.Last!.Length == Proto.MaxText, 5000), "text of exactly 1 MB is sent");
 
             // 히스토리 메뉴: 최근 5개만, 숫자 키로 선택
             string[] h = new string[7];

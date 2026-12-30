@@ -37,7 +37,7 @@ struct ProtoError: Error {}
 enum Proto {
     static let port: UInt16 = 41414
     static let version: UInt8 = 1
-    static let maxText = 1 << 20            // UTF-8 1 MiB
+    static let maxText = 1 << 20            // UTF-8 1 MB
     static let maxFrame = maxText + 64
 
     static let tHello: UInt8 = 0x01, tReply: UInt8 = 0x02, tReveal: UInt8 = 0x03
